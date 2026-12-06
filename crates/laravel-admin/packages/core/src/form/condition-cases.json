@@ -1,0 +1,731 @@
+[
+    {
+        "name": "eq matches text",
+        "condition": {
+            "op": "eq",
+            "field": "status",
+            "value": "published"
+        },
+        "values": {
+            "status": "published"
+        },
+        "expected": true
+    },
+    {
+        "name": "eq differs",
+        "condition": {
+            "op": "eq",
+            "field": "status",
+            "value": "published"
+        },
+        "values": {
+            "status": "draft"
+        },
+        "expected": false
+    },
+    {
+        "name": "eq number against text",
+        "condition": {
+            "op": "eq",
+            "field": "seats",
+            "value": "2"
+        },
+        "values": {
+            "seats": 2
+        },
+        "expected": true
+    },
+    {
+        "name": "eq text against number",
+        "condition": {
+            "op": "eq",
+            "field": "seats",
+            "value": 2
+        },
+        "values": {
+            "seats": "2"
+        },
+        "expected": true
+    },
+    {
+        "name": "eq whole float against integer",
+        "condition": {
+            "op": "eq",
+            "field": "seats",
+            "value": 2
+        },
+        "values": {
+            "seats": 2.0
+        },
+        "expected": true
+    },
+    {
+        "name": "eq boolean true",
+        "condition": {
+            "op": "eq",
+            "field": "featured",
+            "value": true
+        },
+        "values": {
+            "featured": true
+        },
+        "expected": true
+    },
+    {
+        "name": "eq boolean against text",
+        "condition": {
+            "op": "eq",
+            "field": "featured",
+            "value": true
+        },
+        "values": {
+            "featured": "true"
+        },
+        "expected": true
+    },
+    {
+        "name": "eq boolean false is not true",
+        "condition": {
+            "op": "eq",
+            "field": "featured",
+            "value": true
+        },
+        "values": {
+            "featured": false
+        },
+        "expected": false
+    },
+    {
+        "name": "eq missing against empty text",
+        "condition": {
+            "op": "eq",
+            "field": "note",
+            "value": ""
+        },
+        "values": {},
+        "expected": true
+    },
+    {
+        "name": "eq missing against value",
+        "condition": {
+            "op": "eq",
+            "field": "note",
+            "value": "x"
+        },
+        "values": {},
+        "expected": false
+    },
+    {
+        "name": "eq list never equals a scalar",
+        "condition": {
+            "op": "eq",
+            "field": "tags",
+            "value": "a"
+        },
+        "values": {
+            "tags": ["a"]
+        },
+        "expected": false
+    },
+    {
+        "name": "ne differs",
+        "condition": {
+            "op": "ne",
+            "field": "status",
+            "value": "draft"
+        },
+        "values": {
+            "status": "published"
+        },
+        "expected": true
+    },
+    {
+        "name": "ne same",
+        "condition": {
+            "op": "ne",
+            "field": "status",
+            "value": "draft"
+        },
+        "values": {
+            "status": "draft"
+        },
+        "expected": false
+    },
+    {
+        "name": "ne missing",
+        "condition": {
+            "op": "ne",
+            "field": "status",
+            "value": "draft"
+        },
+        "values": {},
+        "expected": true
+    },
+    {
+        "name": "in matches",
+        "condition": {
+            "op": "in",
+            "field": "kind",
+            "values": ["video", "podcast"]
+        },
+        "values": {
+            "kind": "podcast"
+        },
+        "expected": true
+    },
+    {
+        "name": "in misses",
+        "condition": {
+            "op": "in",
+            "field": "kind",
+            "values": ["video", "podcast"]
+        },
+        "values": {
+            "kind": "post"
+        },
+        "expected": false
+    },
+    {
+        "name": "in number against text",
+        "condition": {
+            "op": "in",
+            "field": "seats",
+            "values": ["1", "2"]
+        },
+        "values": {
+            "seats": 2
+        },
+        "expected": true
+    },
+    {
+        "name": "in any item of a list",
+        "condition": {
+            "op": "in",
+            "field": "tags",
+            "values": ["a", "b"]
+        },
+        "values": {
+            "tags": ["x", "b"]
+        },
+        "expected": true
+    },
+    {
+        "name": "in no item of a list",
+        "condition": {
+            "op": "in",
+            "field": "tags",
+            "values": ["a", "b"]
+        },
+        "values": {
+            "tags": ["x"]
+        },
+        "expected": false
+    },
+    {
+        "name": "in empty set",
+        "condition": {
+            "op": "in",
+            "field": "kind",
+            "values": []
+        },
+        "values": {
+            "kind": "a"
+        },
+        "expected": false
+    },
+    {
+        "name": "filled text",
+        "condition": {
+            "op": "filled",
+            "field": "title"
+        },
+        "values": {
+            "title": "Hi"
+        },
+        "expected": true
+    },
+    {
+        "name": "filled empty text",
+        "condition": {
+            "op": "filled",
+            "field": "title"
+        },
+        "values": {
+            "title": ""
+        },
+        "expected": false
+    },
+    {
+        "name": "filled null",
+        "condition": {
+            "op": "filled",
+            "field": "title"
+        },
+        "values": {
+            "title": null
+        },
+        "expected": false
+    },
+    {
+        "name": "filled missing",
+        "condition": {
+            "op": "filled",
+            "field": "title"
+        },
+        "values": {},
+        "expected": false
+    },
+    {
+        "name": "filled false",
+        "condition": {
+            "op": "filled",
+            "field": "featured"
+        },
+        "values": {
+            "featured": false
+        },
+        "expected": true
+    },
+    {
+        "name": "filled zero",
+        "condition": {
+            "op": "filled",
+            "field": "count"
+        },
+        "values": {
+            "count": 0
+        },
+        "expected": true
+    },
+    {
+        "name": "filled empty list",
+        "condition": {
+            "op": "filled",
+            "field": "tags"
+        },
+        "values": {
+            "tags": []
+        },
+        "expected": false
+    },
+    {
+        "name": "filled list",
+        "condition": {
+            "op": "filled",
+            "field": "tags"
+        },
+        "values": {
+            "tags": [1]
+        },
+        "expected": true
+    },
+    {
+        "name": "blank empty text",
+        "condition": {
+            "op": "blank",
+            "field": "title"
+        },
+        "values": {
+            "title": ""
+        },
+        "expected": true
+    },
+    {
+        "name": "blank missing",
+        "condition": {
+            "op": "blank",
+            "field": "title"
+        },
+        "values": {},
+        "expected": true
+    },
+    {
+        "name": "blank text",
+        "condition": {
+            "op": "blank",
+            "field": "title"
+        },
+        "values": {
+            "title": "x"
+        },
+        "expected": false
+    },
+    {
+        "name": "blank empty list",
+        "condition": {
+            "op": "blank",
+            "field": "tags"
+        },
+        "values": {
+            "tags": []
+        },
+        "expected": true
+    },
+    {
+        "name": "gt numbers",
+        "condition": {
+            "op": "gt",
+            "field": "age",
+            "value": 17
+        },
+        "values": {
+            "age": 18
+        },
+        "expected": true
+    },
+    {
+        "name": "gt equal",
+        "condition": {
+            "op": "gt",
+            "field": "age",
+            "value": 18
+        },
+        "values": {
+            "age": 18
+        },
+        "expected": false
+    },
+    {
+        "name": "gte equal",
+        "condition": {
+            "op": "gte",
+            "field": "age",
+            "value": 18
+        },
+        "values": {
+            "age": 18
+        },
+        "expected": true
+    },
+    {
+        "name": "lt numbers",
+        "condition": {
+            "op": "lt",
+            "field": "age",
+            "value": 18
+        },
+        "values": {
+            "age": 17
+        },
+        "expected": true
+    },
+    {
+        "name": "lte equal",
+        "condition": {
+            "op": "lte",
+            "field": "age",
+            "value": 18
+        },
+        "values": {
+            "age": 18
+        },
+        "expected": true
+    },
+    {
+        "name": "gt numeric text",
+        "condition": {
+            "op": "gt",
+            "field": "age",
+            "value": "9"
+        },
+        "values": {
+            "age": "10"
+        },
+        "expected": true
+    },
+    {
+        "name": "gt compares numbers not text",
+        "condition": {
+            "op": "gt",
+            "field": "age",
+            "value": 9
+        },
+        "values": {
+            "age": 10
+        },
+        "expected": true
+    },
+    {
+        "name": "gt blank is false",
+        "condition": {
+            "op": "gt",
+            "field": "age",
+            "value": 1
+        },
+        "values": {
+            "age": ""
+        },
+        "expected": false
+    },
+    {
+        "name": "gt missing is false",
+        "condition": {
+            "op": "lt",
+            "field": "age",
+            "value": 1
+        },
+        "values": {},
+        "expected": false
+    },
+    {
+        "name": "gt dates as text",
+        "condition": {
+            "op": "gt",
+            "field": "on",
+            "value": "2026-01-01"
+        },
+        "values": {
+            "on": "2026-06-01"
+        },
+        "expected": true
+    },
+    {
+        "name": "lt dates as text",
+        "condition": {
+            "op": "lt",
+            "field": "on",
+            "value": "2026-01-01"
+        },
+        "values": {
+            "on": "2026-06-01"
+        },
+        "expected": false
+    },
+    {
+        "name": "contains list item",
+        "condition": {
+            "op": "contains",
+            "field": "tags",
+            "value": "a"
+        },
+        "values": {
+            "tags": ["a", "b"]
+        },
+        "expected": true
+    },
+    {
+        "name": "contains list number as text",
+        "condition": {
+            "op": "contains",
+            "field": "tags",
+            "value": "1"
+        },
+        "values": {
+            "tags": [1, 2]
+        },
+        "expected": true
+    },
+    {
+        "name": "contains list misses",
+        "condition": {
+            "op": "contains",
+            "field": "tags",
+            "value": "z"
+        },
+        "values": {
+            "tags": ["a"]
+        },
+        "expected": false
+    },
+    {
+        "name": "contains substring",
+        "condition": {
+            "op": "contains",
+            "field": "title",
+            "value": "ell"
+        },
+        "values": {
+            "title": "Hello"
+        },
+        "expected": true
+    },
+    {
+        "name": "contains substring misses",
+        "condition": {
+            "op": "contains",
+            "field": "title",
+            "value": "xyz"
+        },
+        "values": {
+            "title": "Hello"
+        },
+        "expected": false
+    },
+    {
+        "name": "and all",
+        "condition": {
+            "op": "and",
+            "conditions": [
+                {
+                    "op": "eq",
+                    "field": "a",
+                    "value": 1
+                },
+                {
+                    "op": "eq",
+                    "field": "b",
+                    "value": 2
+                }
+            ]
+        },
+        "values": {
+            "a": 1,
+            "b": 2
+        },
+        "expected": true
+    },
+    {
+        "name": "and one fails",
+        "condition": {
+            "op": "and",
+            "conditions": [
+                {
+                    "op": "eq",
+                    "field": "a",
+                    "value": 1
+                },
+                {
+                    "op": "eq",
+                    "field": "b",
+                    "value": 2
+                }
+            ]
+        },
+        "values": {
+            "a": 1,
+            "b": 3
+        },
+        "expected": false
+    },
+    {
+        "name": "and none",
+        "condition": {
+            "op": "and",
+            "conditions": []
+        },
+        "values": {},
+        "expected": true
+    },
+    {
+        "name": "or one",
+        "condition": {
+            "op": "or",
+            "conditions": [
+                {
+                    "op": "eq",
+                    "field": "a",
+                    "value": 1
+                },
+                {
+                    "op": "eq",
+                    "field": "b",
+                    "value": 2
+                }
+            ]
+        },
+        "values": {
+            "a": 0,
+            "b": 2
+        },
+        "expected": true
+    },
+    {
+        "name": "or none hold",
+        "condition": {
+            "op": "or",
+            "conditions": [
+                {
+                    "op": "eq",
+                    "field": "a",
+                    "value": 1
+                },
+                {
+                    "op": "eq",
+                    "field": "b",
+                    "value": 2
+                }
+            ]
+        },
+        "values": {
+            "a": 0,
+            "b": 0
+        },
+        "expected": false
+    },
+    {
+        "name": "or none",
+        "condition": {
+            "op": "or",
+            "conditions": []
+        },
+        "values": {
+            "a": 1
+        },
+        "expected": false
+    },
+    {
+        "name": "not inverts",
+        "condition": {
+            "op": "not",
+            "condition": {
+                "op": "eq",
+                "field": "a",
+                "value": 1
+            }
+        },
+        "values": {
+            "a": 2
+        },
+        "expected": true
+    },
+    {
+        "name": "not of a true condition",
+        "condition": {
+            "op": "not",
+            "condition": {
+                "op": "eq",
+                "field": "a",
+                "value": 1
+            }
+        },
+        "values": {
+            "a": 1
+        },
+        "expected": false
+    },
+    {
+        "name": "nested",
+        "condition": {
+            "op": "and",
+            "conditions": [
+                {
+                    "op": "or",
+                    "conditions": [
+                        {
+                            "op": "eq",
+                            "field": "kind",
+                            "value": "a"
+                        },
+                        {
+                            "op": "eq",
+                            "field": "kind",
+                            "value": "b"
+                        }
+                    ]
+                },
+                {
+                    "op": "not",
+                    "condition": {
+                        "op": "blank",
+                        "field": "title"
+                    }
+                }
+            ]
+        },
+        "values": {
+            "kind": "b",
+            "title": "x"
+        },
+        "expected": true
+    }
+]

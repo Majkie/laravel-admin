@@ -1,0 +1,9 @@
+{
+    "resources.posts.label": "مقال",
+    "resources.posts.plural_label": "المقالات",
+    "resources.posts.fields.title": "العنوان",
+    "resources.posts.fields.status": "الحالة",
+    "fields.name": "الاسم",
+    "fields.email": "البريد الإلكتروني",
+    "fields.created_at": "تاريخ الإنشاء"
+}

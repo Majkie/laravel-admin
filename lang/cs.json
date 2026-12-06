@@ -1,0 +1,11 @@
+{
+    "resources.posts.label": "Článek",
+    "resources.posts.plural_label": "Články",
+    "resources.posts.fields.title": "Název",
+    "resources.posts.fields.status": "Stav",
+    "resources.posts.fields.created_at": "Vytvořeno",
+    "fields.email": "E-mail",
+    "fields.name": "Jméno",
+    "fields.created_at": "Vytvořeno",
+    "fields.updated_at": "Upraveno"
+}

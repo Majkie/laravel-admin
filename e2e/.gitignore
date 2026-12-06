@@ -1,0 +1,5 @@
+screenshots/
+.run/
+test-results/
+/e2e/.run-auth.json
+.run-auth.json
